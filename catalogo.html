@@ -479,6 +479,183 @@
   .account-phone{text-align:center; color:var(--ink-3); font-size:13.5px; margin-bottom:20px}
   .account-body{padding:18px 20px 22px; text-align:center}
 
+  /* ==========================================================
+     SOBRE ULALITAY
+     ========================================================== */
+  .top-nav-link{
+    display:inline-flex; align-items:center; gap:7px;
+    height:44px; padding:0 14px;
+    border-radius:999px; border:1px solid var(--pink);
+    background:#fff; color:var(--logo-red);
+    font-family:'Jost',system-ui,sans-serif;
+    font-size:12.5px; font-weight:700; letter-spacing:.4px;
+    cursor:pointer; white-space:nowrap;
+    transition:background .18s ease, box-shadow .18s ease, transform .18s ease;
+  }
+  .top-nav-link:hover{
+    background:var(--pink-soft);
+    box-shadow:0 6px 18px rgba(181,23,5,.1);
+    transform:translateY(-1px);
+  }
+  .top-nav-link svg{width:14px; height:14px; flex:none}
+  @media (max-width:560px){
+    .top-nav-link{padding:0 10px; height:42px; gap:5px}
+    .top-nav-link .nav-link-text{display:none}
+    .top-nav-link svg{width:18px; height:18px}
+    .top-tag{display:none}
+  }
+
+  /* --- Sección --- */
+  .about-section{
+    position:relative;
+    margin-top:clamp(40px,6vw,72px);
+    padding:clamp(28px,5vw,56px) clamp(18px,3.5vw,48px);
+    background:var(--pink);
+    border-radius:var(--radius);
+    overflow:hidden;
+    isolation:isolate;
+  }
+  .about-section::before,
+  .about-section::after{
+    content:'';
+    position:absolute;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(255,255,255,.65) 0%, rgba(255,255,255,0) 70%);
+    pointer-events:none;
+    z-index:-1;
+  }
+  .about-section::before{width:340px; height:340px; top:-120px; right:-120px}
+  .about-section::after {width:280px; height:280px; bottom:-100px; left:-100px}
+
+  .about-wrap{
+    display:grid;
+    grid-template-columns:minmax(0,5fr) minmax(0,6fr);
+    gap:clamp(24px,4.5vw,52px);
+    align-items:center;
+    max-width:1100px;
+    margin:0 auto;
+  }
+  @media (max-width:820px){
+    .about-wrap{grid-template-columns:1fr; gap:30px}
+  }
+
+  /* --- Marco de la foto (vertical) --- */
+  .about-photo-frame{
+    position:relative;
+    padding:14px;
+    background:#fff;
+    border-radius:28px;
+    box-shadow:0 22px 50px rgba(181,23,5,.14), 0 0 0 1px rgba(220,26,20,.08);
+    justify-self:center;
+    width:100%;
+    max-width:380px;
+    margin-bottom:14px;
+  }
+  .about-photo-frame::before{
+    content:'';
+    position:absolute;
+    inset:7px;
+    border-radius:22px;
+    border:1px solid rgba(220,26,20,.18);
+    pointer-events:none;
+    z-index:3;
+  }
+  .about-photo{
+    position:relative;
+    border-radius:20px;
+    overflow:hidden;
+    aspect-ratio:3/4;
+    background:var(--pink-soft);
+  }
+  .about-photo img{
+    width:100%; height:100%;
+    object-fit:cover;
+    object-position:center top;
+  }
+  .about-photo-tag{
+    position:absolute;
+    left:50%; bottom:-14px;
+    transform:translateX(-50%);
+    z-index:4;
+    background:#fff;
+    color:var(--logo-red);
+    font-family:'Jost',system-ui,sans-serif;
+    font-size:11px; font-weight:700; letter-spacing:1.4px;
+    text-transform:uppercase;
+    padding:7px 14px; border-radius:999px;
+    box-shadow:0 6px 16px rgba(181,23,5,.14);
+    border:1px solid rgba(220,26,20,.14);
+    white-space:nowrap;
+  }
+
+  /* --- Contenido --- */
+  .about-content{position:relative}
+  .about-eyebrow{
+    display:inline-flex; align-items:center; gap:6px;
+    background:rgba(255,255,255,.75);
+    color:var(--brand-red);
+    font-family:'Jost',system-ui,sans-serif;
+    font-size:11.5px; font-weight:700; letter-spacing:2.6px; text-transform:uppercase;
+    padding:6px 14px; border-radius:999px;
+    margin-bottom:14px;
+    border:1px solid rgba(220,26,20,.15);
+  }
+  .about-eyebrow svg{width:11px; height:11px}
+
+  .about-title{
+    font-family:'Jost',system-ui,sans-serif;
+    font-size:clamp(23px,4.4vw,33px);
+    font-weight:700; letter-spacing:-.4px; line-height:1.22;
+    color:#2b2b2b;
+    margin-bottom:16px;
+  }
+  .about-lead{
+    font-family:'Jost',system-ui,sans-serif;
+    font-size:clamp(15px,2.6vw,17px);
+    font-weight:600;
+    color:var(--logo-red);
+    margin-bottom:14px;
+  }
+  .about-content p{
+    font-size:clamp(14.5px,2.2vw,15.5px);
+    color:#333333;
+    line-height:1.72;
+    margin-bottom:13px;
+  }
+  .about-essence{
+    margin:22px 0 20px;
+    padding:16px 20px;
+    background:rgba(255,255,255,.72);
+    border-left:3px solid var(--brand-red);
+    border-radius:14px;
+    backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px);
+  }
+  .about-essence h3{
+    font-family:'Jost',system-ui,sans-serif;
+    font-size:12px; font-weight:800; letter-spacing:2.2px; text-transform:uppercase;
+    color:var(--brand-red);
+    margin-bottom:6px;
+  }
+  .about-essence p{
+    margin:0;
+    font-weight:600;
+    color:#333;
+  }
+  .about-signature{
+    font-family:'Jost',system-ui,sans-serif !important;
+    font-size:clamp(15px,2.6vw,17.5px) !important;
+    font-weight:700 !important;
+    font-style:italic;
+    color:var(--logo-red) !important;
+    text-align:center;
+    margin-top:20px !important;
+    padding:16px 20px;
+    background:#fff;
+    border-radius:16px;
+    border:1px solid rgba(220,26,20,.12);
+    box-shadow:0 8px 20px rgba(181,23,5,.06);
+  }
+
   footer{
     position:relative; z-index:1;
     border-top:1px solid var(--pink); margin-top:8px;
@@ -585,6 +762,12 @@
         <span class="account-avatar" id="account-avatar">S</span>
         <span class="account-name" id="account-name">@usuario</span>
       </button>
+      <button class="top-nav-link" onclick="goToSobre()" title="Sobre Ulalitay">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <span class="nav-link-text">Nuestra historia</span>
+      </button>
       <span class="top-tag">Catálogo</span>
       <button class="cart-btn" onclick="openCart()" title="Ver carrito" aria-label="Ver carrito">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2.5 3h2l2.4 12.4a2 2 0 0 0 2 1.6h9.2a2 2 0 0 0 2-1.6L21.5 7H6"/></svg>
@@ -610,6 +793,52 @@
       Vuelve a visitarnos muy pronto.
     </div>
     <div class="grid" id="grid" style="display:none"></div>
+
+    <!-- ============ SOBRE ULALITAY ============ -->
+    <section id="sobre-ulalitay" class="about-section">
+      <div class="about-wrap">
+
+        <!-- Foto de Salomé (vertical) con marco sutil -->
+        <div class="about-photo-frame">
+          <div class="about-photo">
+            <img src="ulalitay.png" alt="Salomé, creadora de Ulalitay" loading="lazy">
+          </div>
+          <span class="about-photo-tag">Salomé · Fundadora</span>
+        </div>
+
+        <!-- Texto -->
+        <div class="about-content">
+          <span class="about-eyebrow">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            Sobre Ulalitay
+          </span>
+
+          <h2 class="about-title">Detrás de Ulalitay hay una mamá, un sueño y mucho amor.</h2>
+
+          <p class="about-lead">¡Hola! Soy Salomé y acá te cuento un poquito más sobre mí.</p>
+
+          <p>Ulalitay es una tienda virtual de ropa interior, lencería y blusitas de lactancia. Un emprendimiento que nace de la necesidad y la creatividad que tenemos las mujeres y madres cuando se trata de maternidad.</p>
+
+          <p>Ulalitay nace de un sueño: hacer lo que amas mientras eres mamá al mismo tiempo.</p>
+
+          <p>Cada prenda es un diseño personal y cada tela pasa por muchas pruebas de calidad antes de salir a la venta, porque como mamá sabemos que la lactancia es un trabajo de tiempo completo.</p>
+
+          <p>Por eso, nuestras prendas son a todo terreno, como decimos.</p>
+
+          <p>Nuestras blusas están diseñadas para que te sientas cómoda y bonita mientras das lechita a tu bebé, porque amamantar no tiene que ser complicado, sobre todo cuando te toca salir y seguir adelante con la rutina de ser mamá.</p>
+
+          <div class="about-essence">
+            <h3>Nuestra esencia</h3>
+            <p>Queremos que cada mamá pueda sentirse cómoda, bonita y segura mientras disfruta de su maternidad.</p>
+          </div>
+
+          <p class="about-signature">Ulalitay, prendas hechas con amor, para mamás como vos. ❤️</p>
+        </div>
+      </div>
+    </section>
+
   </section>
 
   <!-- Detalle de producto -->
@@ -964,6 +1193,24 @@ function route() {
 }
 window.addEventListener('hashchange', route);
 window.addEventListener('popstate', route);
+
+/* ==========================================================
+   Nav · "Nuestra historia"
+   ========================================================== */
+function goToSobre() {
+  const scrollToAbout = () => {
+    const el = document.getElementById('sobre-ulalitay');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  const detailOpen = document.getElementById('view-detail').classList.contains('open');
+  if (detailOpen) {
+    // Volver al catálogo y luego desplazarse
+    location.hash = '';
+    setTimeout(scrollToAbout, 140);
+  } else {
+    scrollToAbout();
+  }
+}
 
 /* ==========================================================
    TOAST
